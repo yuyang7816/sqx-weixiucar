@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.modules.integral.dao.UserIntegralDetailsDao">
+
+    <select id="selectUserIntegralDetailsByUserId"  resultType="com.sqx.modules.integral.entity.UserIntegralDetails">
+        select * from user_integral_details where user_id=#{userId} and
+        str_to_date(create_time,'%Y-%m-%d')=str_to_date( #{time},'%Y-%m-%d')
+        and classify=1
+    </select>
+
+    <select id="selectUserIntegralDetailsCount" resultType="Map">
+        select * from(select sum(i.num) as sumNum,i.user_id as userId,u.user_name as userName
+        from user_integral_details i
+        left join tb_user u on u.user_id=i.user_id
+        where i.`type`=1 and u.user_id is not null
+        <if test="flag!=null and flag==1">
+            and date_format(i.create_time,'%Y-%m-%d')=date_format(#{time},'%Y-%m-%d')
+        </if>
+        <if test="flag!=null and flag==2">
+            and date_format(i.create_time,'%Y-%m')=date_format(#{time},'%Y-%m')
+        </if>
+        <if test="flag!=null and flag==3">
+            and date_format(i.create_time,'%Y')=date_format(#{time},'%Y')
+        </if>
+        group by i.user_id
+        order by sumNum ) a where sumNum is not null and userId is not null
+    </select>
+
+</mapper>

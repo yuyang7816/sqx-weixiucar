@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.modules.app.dao.UserMoneyDao">
+
+    <update id="updateMayMoney">
+        update user_money  set
+        <if test="type==1">
+            money=money+#{money}
+        </if>
+        <if test="type==2">
+            money=money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+    <update id="updateSumMoney">
+        update user_money  set
+        <if test="type==1">
+            sum_money=sum_money+#{money}
+        </if>
+        <if test="type==2">
+            sum_money=sum_money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+
+
+    <update id="updateCashMoney">
+        update user_money  set
+        <if test="type==1">
+            cash_money=cash_money+#{money}
+        </if>
+        <if test="type==2">
+            cash_money=cash_money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+    <update id="updateSumShopMoney">
+        update user_money  set
+        <if test="type==1">
+            sum_shop_money=sum_shop_money+#{money}
+        </if>
+        <if test="type==2">
+            sum_shop_money=sum_shop_money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+    <update id="updateUserMoneys">
+        update user_money  set
+        <if test="type==1">
+            user_moneys=user_moneys+#{money}
+        </if>
+        <if test="type==2">
+            user_moneys=user_moneys-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+
+    <update id="updateChannelMoney">
+        update user_money  set
+        <if test="type==1">
+            channel_money=channel_money+#{money}
+        </if>
+        <if test="type==2">
+            channel_money=channel_money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+    <update id="updateChannelSumMoney">
+        update user_money  set
+        <if test="type==1">
+            channel_sum_money=channel_sum_money+#{money}
+        </if>
+        <if test="type==2">
+            channel_sum_money=channel_sum_money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+
+
+    <update id="updateChannelCashMoney">
+        update user_money  set
+        <if test="type==1">
+            channel_cash_money=channel_cash_money+#{money}
+        </if>
+        <if test="type==2">
+            channel_cash_money=channel_cash_money-#{money}
+        </if>
+        where user_id=#{userId}
+    </update>
+
+
+</mapper>

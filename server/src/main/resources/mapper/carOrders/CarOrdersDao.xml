@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.modules.carOrders.dao.CarOrdersDao">
+
+    <select id="selectCarOrdersList" resultType="com.sqx.modules.carOrders.entity.CarOrders">
+        select o.*,u.user_name as userName,u.phone,cu.user_name as channelUserName,cu.phone as channelPhone,
+        mu.user_name as masterUserName,mu.phone as masterPhone
+        from car_orders o
+        left join tb_user u on u.user_id=o.user_id
+        left join tb_user cu on cu.user_id=o.channel_user_id
+        left join tb_user mu on mu.user_id=o.master_user_id
+        where 1=1
+        <if test="search!=null and search!=''">
+            and (o.car_no like concat('%',#{search},'%') or o.car_user_name like concat('%',#{search},'%') or o.car_user_phone like concat('%',#{search},'%'))
+        </if>
+        <if test="carNo!=null and carNo!=''">
+            and o.car_no like concat('%',#{carNo},'%')
+        </if>
+        <if test="carUserName!=null and carUserName!=''">
+            and o.car_user_name like concat('%',#{carUserName},'%')
+        </if>
+        <if test="carUserPhone!=null and carUserPhone!=''">
+            and o.car_user_phone like concat('%',#{carUserPhone},'%')
+        </if>
+        <if test="status!=null">
+            and o.status = #{status}
+        </if>
+        <if test="serviceUserName!=null and serviceUserName!=''">
+            and o.service_user_name like concat('%',#{serviceUserName},'%')
+        </if>
+        <if test="serviceName!=null and serviceName!=''">
+            and o.service_name like concat('%',#{serviceName},'%')
+        </if>
+        <if test="userId!=null">
+            and o.user_id = #{userId}
+        </if>
+        <if test="channelUserId!=null">
+            and o.channel_user_id = #{channelUserId}
+        </if>
+        <if test="masterUserId!=null">
+            and o.master_user_id = #{masterUserId}
+        </if>
+        <if test="userName!=null and userName!=''">
+            and u.user_name like concat('%',#{userName},'%')
+        </if>
+        <if test="phone!=null and phone!=''">
+            and u.phone like concat('%',#{phone},'%')
+        </if>
+        <if test="channelUserName!=null and channelUserName!=''">
+            and cu.user_name like concat('%',#{channelUserName},'%')
+        </if>
+        <if test="channelPhone!=null and channelPhone!=''">
+            and cu.phone like concat('%',#{channelPhone},'%')
+        </if>
+        <if test="masterUserName!=null and masterUserName!=''">
+            and mu.user_name like concat('%',#{masterUserName},'%')
+        </if>
+        <if test="masterPhone!=null and masterPhone!=''">
+            and mu.phone like concat('%',#{masterPhone},'%')
+        </if>
+        <if test="ordersTime!=null and ordersTime!=''">
+            and o.create_time like concat('%',#{ordersTime},'%')
+        </if>
+        <if test="startTime!=null and startTime!=''">
+            and date_format(o.create_time,'%Y-%m-%d')>=date_format(#{startTime},'%Y-%m-%d')
+        </if>
+        <if test="endTime!=null and endTime!=''">
+            and date_format(o.create_time,'%Y-%m-%d')&lt;=date_format(#{endTime},'%Y-%m-%d')
+        </if>
+        order by o.create_time desc
+    </select>
+
+    <select id="selectCarUserNameList" resultType="Map">
+        select o.car_user_name as carUserName,o.car_user_phone as carUserPhone,o.car_no as carNo,um.user_moneys as userMoneys,um.user_id as userId
+        from car_orders o
+        left join tb_user u on u.phone=o.car_user_phone
+        left join user_money um on u.user_id=um.user_id
+        where 1=1
+        <if test="search!=null and search!=''">
+            and (o.car_no like concat('%',#{search},'%') or o.car_user_name like concat('%',#{search},'%') or o.car_user_phone like concat('%',#{search},'%'))
+        </if>
+        <if test="carUserName!=null and carUserName!=''">
+            and o.car_user_name like concat('%',#{carUserName},'%')
+        </if>
+        <if test="carUserPhone!=null and carUserPhone!=''">
+            and o.car_user_phone like concat('%',#{carUserPhone},'%')
+        </if>
+        <if test="carNo!=null and carNo!=''">
+            and o.car_no like concat('%',#{carNo},'%')
+        </if>
+        <if test="userId!=null">
+            and o.user_id like concat('%',#{userId},'%')
+        </if>
+        <if test="channelUserId!=null">
+            and o.channel_user_id = #{channelUserId}
+        </if>
+        group by o.car_no
+        order by o.create_time desc
+    </select>
+
+    <select id="selectCarUserNameCount" resultType="Integer">
+        select count(*) from (
+        select count(*) as counts
+        from car_orders
+        where 1=1
+        <if test="userId!=null">
+            and user_id=#{userId}
+        </if>
+        <if test="channelUserId!=null">
+            and channel_user_id=#{channelUserId}
+        </if>
+        <if test="ordersTime!=null and ordersTime!=''">
+            and create_time like concat('%',#{ordersTime},'%')
+        </if>
+        group by car_no
+        ) a
+    </select>
+
+    <select id="selectCarSumMoney" resultType="Double">
+        select ifnull(sum(money),0)
+        from car_orders
+        where 1=1
+        <if test="channelUserId!=null">
+            and channel_user_id=#{channelUserId}
+        </if>
+        <if test="ordersTime!=null and ordersTime!=''">
+            and create_time like concat('%',#{ordersTime},'%')
+        </if>
+    </select>
+
+    <select id="selectCarNoByPhone" resultType="String">
+        select car_no
+        from car_orders
+        where car_user_phone=#{phone}
+        group by car_no
+    </select>
+
+</mapper>
